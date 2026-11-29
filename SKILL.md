@@ -23,7 +23,8 @@ environment or `DATA/.env`. Never print them.
 
 `A=<this skill's directory>/anki-he` — the one entry point. Don't write your own
 dump/search/sync scripts.
-- `$A check` — env sanity; if it fails, stop and report the error.
+- `$A check` — env sanity; if it fails, stop and report the error (nothing configured yet:
+  follow `SETUP.md` in this directory).
 - `$A pull` — sync from AnkiWeb (two-way, keeps local edits) and dump; with
   `ANKI_HE_BACKUP=1` also a `.colpkg` backup, media mirror and text snapshot in DATA.
 - `$A find TERM…` — searches the whole collection. Hebrew TERM matches the nikud-stripped skeleton and the ו/י-stripped

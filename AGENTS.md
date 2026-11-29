@@ -12,6 +12,9 @@ repo is public.
   pure black on AnkiDroid). Idempotent.
 - `tools/` — helpers run as `anki-he tool NAME`.
 - Settings: env vars listed in `config.py`; no hard-coded paths.
+- `SETUP.md` — onboarding run by the user's agent: private data repo with `.env` (default:
+  one place for laptop + Claude Code/Codex clouds, one repo per AnkiWeb account), setup script,
+  AnkiWeb domain allowlist.
 
 `make linter` before committing (also a prek pre-commit hook: `make githook`).
 `make install` symlinks the checkout into ~/.claude/skills, ~/.agents/skills, ~/.codex/skills.

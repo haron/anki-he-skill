@@ -1,5 +1,8 @@
 # hebrew-anki
 
+> **Agents:** setting this up for a user (cloud sessions from the phone included)? Follow
+> [SETUP.md](SETUP.md).
+
 An agent skill (Claude Code, Codex) that turns Hebrew lesson material — pasted text,
 textbook screenshots, lesson transcripts, SMS — into Anki cards, and keeps improving the
 existing ones: nikud, IPA, a precise gloss (Russian by default), an everyday example and a sound-alike
