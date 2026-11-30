@@ -1,5 +1,6 @@
-<!--fit:v2--><script>
-/* 1) Enlarge every Hebrew run. 2) Shrink the card until it fits the screen. */
+<!--fit:v3--><script>
+/* 1) Enlarge every Hebrew run. 2) Zoom the card to the largest size that still fits the
+   screen: shrink long cards (down to 0.4), grow short ones (up to MAX) to use the space. */
 (function () {
   var HE = /[֐-׿יִ-ﭏ]+(?:[\s"'.,:;!?()־׳״–—-]*[֐-׿יִ-ﭏ]+)*/g;
   function bigHebrew(root) {
@@ -27,13 +28,14 @@
     var de = document.documentElement;
     return de.scrollHeight > window.innerHeight + 1 || de.scrollWidth > de.clientWidth + 1;
   }
+  var MAX = 1.5;
   function fit() {
     var el = document.querySelector('.fit');
     if (!el) return;
-    el.style.zoom = 1;
+    var lo = 0.4, hi = MAX;
+    el.style.zoom = MAX;
     if (!over()) return;
-    var lo = 0.4, hi = 1;
-    for (var i = 0; i < 8; i++) {
+    for (var i = 0; i < 9; i++) {
       var m = (lo + hi) / 2;
       el.style.zoom = m;
       if (over()) hi = m; else lo = m;

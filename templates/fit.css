@@ -1,9 +1,14 @@
-/*fit:v3*/
+/*fit:v4*/
 .fit { max-width: 100%; overflow-wrap: anywhere; word-wrap: break-word; }
 .fit img, .fit video { max-width: 100%; height: auto; }
 .fit table { max-width: 100%; }
 .fit td, .fit th { overflow-wrap: anywhere; }
 .he-big { font-size: 1.35em; }
-/* AnkiDroid = e-ink reader: everything pure black, no grey/colour */
+/* Tight margins: the space goes to the text (fit() zooms the card up to fill the screen). */
+.card { margin: 0; padding: 0; }
+body { margin: 0 !important; padding: 4px 6px !important; }
+.fit hr { margin: 0.3em 0; }
+.fit > div, .fit > small { margin-top: 0.15em !important; }
+/* AnkiDroid: everything pure black, no grey/colour (readable on e-ink) */
 .android:not(.nightMode):not(.night_mode) .fit,
 .android:not(.nightMode):not(.night_mode) .fit * { color: #000 !important; opacity: 1 !important; }
