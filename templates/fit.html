@@ -1,4 +1,4 @@
-<!--fit:v3--><script>
+<!--fit:v4--><script>
 /* 1) Enlarge every Hebrew run. 2) Zoom the card to the largest size that still fits the
    screen: shrink long cards (down to 0.4), grow short ones (up to MAX) to use the space. */
 (function () {
@@ -29,9 +29,12 @@
     return de.scrollHeight > window.innerHeight + 1 || de.scrollWidth > de.clientWidth + 1;
   }
   var MAX = 1.5;
+  function wrap(el, mode) { el.style.overflowWrap = mode; el.style.wordBreak = 'normal'; }
   function fit() {
     var el = document.querySelector('.fit');
     if (!el) return;
+    // Search with words unbreakable, so growing stops before a word would be split.
+    wrap(el, 'normal');
     var lo = 0.4, hi = MAX;
     el.style.zoom = MAX;
     if (!over()) return;
@@ -41,6 +44,7 @@
       if (over()) hi = m; else lo = m;
     }
     el.style.zoom = lo;
+    if (over()) wrap(el, 'anywhere');  // a word longer than the screen even at 0.4: break it
   }
   var root = document.querySelector('.fit');
   if (root) bigHebrew(root);

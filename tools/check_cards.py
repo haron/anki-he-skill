@@ -27,7 +27,7 @@ cards = []
 def add(c):
     r = c.render_output()
     for side, html in (("q", r.question_text), ("a", r.answer_text)):
-        cards.append({"name": f"{c.note_type()['name']}-{c.nid}-{side}", "css": r.css, "html": html, "ord": c.ord})
+        cards.append({"name": f"{c.note_type()['name']}-{c.nid}-c{c.ord + 1}-{side}", "css": r.css, "html": html, "ord": c.ord})
 
 
 if len(sys.argv) > 1:
