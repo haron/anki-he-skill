@@ -1,5 +1,5 @@
-/*fit:v5*/
-.fit { max-width: 100%; overflow-wrap: anywhere; word-wrap: break-word; }
+/*fit:v6*/
+.fit { max-width: 100%; min-width: 0; overflow-wrap: anywhere; word-wrap: break-word; }  /* min-width: a flex parent must not stretch it to the longest word */
 .fit img, .fit video { max-width: 100%; height: auto; }
 .fit table { max-width: 100%; }
 .fit td, .fit th { overflow-wrap: anywhere; }

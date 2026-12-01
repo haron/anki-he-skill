@@ -3,7 +3,9 @@ const { chromium } = require('playwright');
 const [,, file, out, shots] = process.argv;
 const cards = require(file);
 const page = (c, cls, zoom) => `<!doctype html><html><head><meta name=viewport content="width=device-width">
-  <style>${c.css}</style><style>html{zoom:${zoom}} body{margin:0;padding:8px}</style></head>
+  <style>${c.css}</style><style>html{zoom:${zoom}} body{margin:0;padding:8px}
+  /* like AnkiDroid: vertically centred page, horizontal overflow clipped */
+  body{overflow-x:hidden;min-height:${100 / zoom}vh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}</style></head>
   <body class="${cls} card${c.ord + 1}"><div id=qa>${c.html.replace(/\[sound:[^\]]*\]/g, '')}</div></body></html>`;
 (async () => {
   const b = await chromium.launch();
@@ -12,10 +14,12 @@ const page = (c, cls, zoom) => `<!doctype html><html><head><meta name=viewport c
     const p = await b.newPage({ viewport: { width: w, height: h } });
     for (const c of cards) {
       await p.setContent(page(c, 'card', zoom)); await p.waitForTimeout(400);
-      const r = await p.evaluate(() => { const de = document.documentElement;
-        return { sh: de.scrollHeight, ih: innerHeight, sw: de.scrollWidth, cw: de.clientWidth }; });
+      const r = await p.evaluate(() => { const de = document.documentElement, f = document.querySelector('.fit');
+        return { sh: de.scrollHeight, ih: innerHeight, sw: de.scrollWidth, cw: de.clientWidth,
+                 fw: f ? f.scrollWidth : 0, fc: f ? f.clientWidth : 0,
+                 right: f ? Math.round(f.getBoundingClientRect().right) : 0, vw: innerWidth }; });
       n++;
-      if (r.sh > r.ih + 1 || r.sw > r.cw + 1) { bad++; console.log('OVERFLOW', vn, c.name, JSON.stringify(r)); }
+      if (r.sh > r.ih + 1 || r.sw > r.cw + 1 || r.fw > r.fc + 1 || r.right > r.vw + 1) { bad++; console.log('OVERFLOW', vn, c.name, JSON.stringify(r)); }
       if (shots === '1') await p.screenshot({ path: `${out}/${vn}-${c.name}.png` });
     }
     await p.close();

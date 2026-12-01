@@ -1,4 +1,4 @@
-<!--fit:v4--><script>
+<!--fit:v5--><script>
 /* 1) Enlarge every Hebrew run. 2) Zoom the card to the largest size that still fits the
    screen: shrink long cards (down to 0.4), grow short ones (up to MAX) to use the space. */
 (function () {
@@ -25,8 +25,11 @@
     });
   }
   function over() {
-    var de = document.documentElement;
-    return de.scrollHeight > window.innerHeight + 1 || de.scrollWidth > de.clientWidth + 1;
+    // Page taller/wider than the screen, or a word wider than the card itself (AnkiDroid
+    // clips horizontal overflow, so the page width alone never shows it).
+    var de = document.documentElement, el = document.querySelector('.fit');
+    return de.scrollHeight > window.innerHeight + 1 || de.scrollWidth > de.clientWidth + 1 ||
+      (el && el.scrollWidth > el.clientWidth + 1);
   }
   var MAX = 1.5;
   function wrap(el, mode) { el.style.overflowWrap = mode; el.style.wordBreak = 'normal'; }
