@@ -9,7 +9,8 @@ repo is public.
 - `ankisync.py` — AnkiWeb sync (pull/push/status/dump), backups, media mirror, snapshot.
 - `anki_he.py` — dump/find/sound/show/dups/apply on the local collection.
 - `fit_templates.py` + `templates/` — auto-fit card templates (no scrolling, Hebrew ×1.35,
-  pure black on AnkiDroid). Idempotent.
+  pure black on AnkiDroid). Idempotent. Mark secondary blocks (example, hint) with
+  `class=ex` in a note type's template: on long cards they shrink first, the main lines stay big.
 - `tools/` — helpers run as `anki-he tool NAME`.
 - Settings: env vars listed in `config.py`; no hard-coded paths.
 - `SETUP.md` — onboarding run by the user's agent: private data repo with `.env` (default:

@@ -1,6 +1,8 @@
-<!--fit:v5--><script>
+<!--fit:v6--><script>
 /* 1) Enlarge every Hebrew run. 2) Zoom the card to the largest size that still fits the
-   screen: shrink long cards (down to 0.4), grow short ones (up to MAX) to use the space. */
+   screen: grow short cards (up to MAX); for long ones shrink the secondary blocks
+   (class "ex": example, hint) first, down to EX_MIN, so the main lines stay readable;
+   only then shrink the whole card (down to 0.4). */
 (function () {
   var HE = /[֐-׿יִ-ﭏ]+(?:[\s"'.,:;!?()־׳״–—-]*[֐-׿יִ-ﭏ]+)*/g;
   function bigHebrew(root) {
@@ -31,22 +33,34 @@
     return de.scrollHeight > window.innerHeight + 1 || de.scrollWidth > de.clientWidth + 1 ||
       (el && el.scrollWidth > el.clientWidth + 1);
   }
-  var MAX = 1.5;
+  var MAX = 1.5, EX_MIN = 0.55;
   function wrap(el, mode) { el.style.overflowWrap = mode; el.style.wordBreak = 'normal'; }
+  // Largest z in [lo, hi] with set(z) not overflowing (assumes it fits at lo).
+  function search(set, lo, hi) {
+    for (var i = 0; i < 9; i++) {
+      var m = (lo + hi) / 2;
+      set(m);
+      if (over()) hi = m; else lo = m;
+    }
+    set(lo);
+    return lo;
+  }
   function fit() {
     var el = document.querySelector('.fit');
     if (!el) return;
-    // Search with words unbreakable, so growing stops before a word would be split.
-    wrap(el, 'normal');
-    var lo = 0.4, hi = MAX;
-    el.style.zoom = MAX;
+    var ex = el.querySelectorAll('.ex');
+    function card(z) { el.style.zoom = z; }
+    function side(z) { for (var i = 0; i < ex.length; i++) ex[i].style.zoom = z; }
+    wrap(el, 'normal');  // words unbreakable while searching: growth stops before a split
+    side(1); card(MAX);
     if (!over()) return;
-    for (var i = 0; i < 9; i++) {
-      var m = (lo + hi) / 2;
-      el.style.zoom = m;
-      if (over()) hi = m; else lo = m;
+    card(1);
+    if (!over()) { search(card, 1, MAX); return; }
+    if (ex.length) {
+      side(EX_MIN);
+      if (!over()) { search(side, EX_MIN, 1); return; }
     }
-    el.style.zoom = lo;
+    search(card, 0.4, 1);
     if (over()) wrap(el, 'anywhere');  // a word longer than the screen even at 0.4: break it
   }
   var root = document.querySelector('.fit');
