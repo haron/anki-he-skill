@@ -1,4 +1,4 @@
-<!--fit:v6--><script>
+<!--fit:v7--><script>
 /* 1) Enlarge every Hebrew run. 2) Zoom the card to the largest size that still fits the
    screen: grow short cards (up to MAX); for long ones shrink the secondary blocks
    (class "ex": example, hint) first, down to EX_MIN, so the main lines stay readable;
@@ -33,7 +33,7 @@
     return de.scrollHeight > window.innerHeight + 1 || de.scrollWidth > de.clientWidth + 1 ||
       (el && el.scrollWidth > el.clientWidth + 1);
   }
-  var MAX = 1.5, EX_MIN = 0.55;
+  var MAX = 1.5, EX_MIN = 0.8;
   function wrap(el, mode) { el.style.overflowWrap = mode; el.style.wordBreak = 'normal'; }
   // Largest z in [lo, hi] with set(z) not overflowing (assumes it fits at lo).
   function search(set, lo, hi) {
