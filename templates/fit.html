@@ -1,4 +1,4 @@
-<!--fit:v7--><script>
+<!--fit:v8--><script>
 /* 1) Enlarge every Hebrew run. 2) Zoom the card to the largest size that still fits the
    screen: grow short cards (up to MAX); for long ones shrink the secondary blocks
    (class "ex": example, hint) first, down to EX_MIN, so the main lines stay readable;
@@ -34,6 +34,12 @@
       (el && el.scrollWidth > el.clientWidth + 1);
   }
   var MAX = 1.5, EX_MIN = 0.8;
+  function zoomWorks(el) {
+    el.style.zoom = 1; var a = el.getBoundingClientRect().height;
+    el.style.zoom = 0.5; var b = el.getBoundingClientRect().height;
+    el.style.zoom = '';
+    return a > 0 && b < a * 0.8;
+  }
   function wrap(el, mode) { el.style.overflowWrap = mode; el.style.wordBreak = 'normal'; }
   // Largest z in [lo, hi] with set(z) not overflowing (assumes it fits at lo).
   function search(set, lo, hi) {
@@ -49,8 +55,19 @@
     var el = document.querySelector('.fit');
     if (!el) return;
     var ex = el.querySelectorAll('.ex');
-    function card(z) { el.style.zoom = z; }
-    function side(z) { for (var i = 0; i < ex.length; i++) ex[i].style.zoom = z; }
+    // CSS zoom where it works (AnkiDroid, desktop); otherwise (some iOS WebViews ignore
+    // zoom) scale font-size instead, which works for em/%-sized templates.
+    var useZoom = zoomWorks(el), exFs = [];
+    for (var j = 0; j < ex.length; j++) {  // remember the template's own size once (fit() reruns)
+      if (!ex[j].dataset.fs) ex[j].dataset.fs = ex[j].style.fontSize || '100%';
+      exFs.push(ex[j].dataset.fs);
+    }
+    function card(z) { if (useZoom) el.style.zoom = z; else el.style.fontSize = z + 'em'; }
+    function side(z) {
+      for (var i = 0; i < ex.length; i++) {
+        if (useZoom) ex[i].style.zoom = z; else ex[i].style.fontSize = 'calc(' + exFs[i] + ' * ' + z + ')';
+      }
+    }
     wrap(el, 'normal');  // words unbreakable while searching: growth stops before a split
     side(1); card(MAX);
     if (!over()) return;
