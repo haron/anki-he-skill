@@ -86,6 +86,8 @@ def find(*terms):
     notes = load()
     for t in terms:
         hits = [n for n in notes if matches(t, n)]
+        # exact headword matches first, so a duplicate never hides behind fuzzy hits
+        hits.sort(key=lambda n: hollow(next(iter(n["f"].values()), "")) != hollow(t))
         print(f"{t}: {len(hits)}")
         for n in hits[:MAX_HITS]:
             print(line(n))
