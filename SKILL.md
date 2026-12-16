@@ -54,8 +54,18 @@ first only for mass rewrites (>~50 existing notes) or anything needing a full sy
 
 A card sent with no comment (screenshot or its pasted text) means "I can't remember this —
 help": bring the note up to the standard below (mnemonic, nikud, example, verb link, precise
-gloss), push and report. No clarifying questions. If it already has a 💡 (sent again), that
-mnemonic failed — replace it, don't append; re-check the Russian front for ambiguity.
+gloss), push and report. No clarifying questions.
+
+Whenever a card is sent — with or without a comment — first PROOFREAD the whole note: IPA
+against the nikud letter by letter (שׂ = s, שׁ = ʃ; צֵירֵי + י = ej: מֵיטָב mejˈtav; קֻבּוּץ/שׁוּרוּק =
+u, not o: צִיּוּן t͡siˈjun; stress), nikud, the Russian front (ambiguous? colliding with another
+card?), the example's Hebrew and its translation, and whether a more useful form of the word
+exists (נוֹכֵחַ → נוֹכְחוּת, פּוֹלֵט → לִפְלֹט). Fix every error you find, even when only one
+thing was asked; mention the fixes in one line.
+
+Replace an existing 💡 only when it isn't working: the card has lapses or recent «Again», or
+the user says so. A card sent once that already has a decent mnemonic and isn't failing keeps
+it. When you do replace, don't append; re-check the Russian front for ambiguity.
 
 **Voice input.** The user may dictate (speech-to-text). Expect:
 - Hebrew words written in Russian letters, often distorted («мугзам», «битуй», «зманим»,
