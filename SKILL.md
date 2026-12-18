@@ -54,7 +54,9 @@ first only for mass rewrites (>~50 existing notes) or anything needing a full sy
 
 A card sent with no comment (screenshot or its pasted text) means "I can't remember this —
 help": bring the note up to the standard below (mnemonic, nikud, example, verb link, precise
-gloss), push and report. No clarifying questions.
+gloss), push and report. No clarifying questions. Same for a question about a card («верный
+ли перевод?», «проверь IPA»): answer it in a line AND apply the fix in the same turn — never
+end with «поменять?».
 
 Whenever a card is sent — with or without a comment — first PROOFREAD the whole note: IPA
 against the nikud letter by letter (שׂ = s, שׁ = ʃ; צֵירֵי + י = ej: מֵיטָב mejˈtav; קֻבּוּץ/שׁוּרוּק =
@@ -88,6 +90,9 @@ Every Hebrew card should meet this; apply it whenever you touch a card.
 2. **Precise, modern, everyday gloss.** Translate what the word means in real use: «subject to»
    not «согласно» (בְּכָפוּף), «извещение „посылка ждёт“» not «уведомление о получении», add the
    modern sense (תֹּכֶן — «контент»). Register in parentheses: (книжн.), (разг.), (офиц.).
+   Particles and intensifiers are glossed by what they do in speech, not by the dictionary's
+   first line: מַמָּשׁ «прям, реально; очень», not «действительно, на самом деле»; show the
+   frequent fixed use in the example (לֹא מַמָּשׁ — «не особо»).
 3. **Full nikud, uniform IPA, an example on every card — but the example is NOT what makes
    it stick** — examples rarely help unless they lean on something the user knows very
    well; so build it from surely-known words and a familiar everyday scene (messages from a
