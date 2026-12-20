@@ -63,7 +63,7 @@ against the nikud letter by letter (שׂ = s, שׁ = ʃ; צֵירֵי + י = ej:
 u, not o: צִיּוּן t͡siˈjun; stress), nikud, the Russian front (ambiguous? colliding with another
 card?), the example's Hebrew and its translation, and whether a more useful form of the word
 exists (נוֹכֵחַ → נוֹכְחוּת, פּוֹלֵט → לִפְלֹט). Fix every error you find, even when only one
-thing was asked; mention the fixes in one line.
+thing was asked; don't list them (see Output).
 
 Replace an existing 💡 only when it isn't working: the card has lapses or recent «Again», or
 the user says so. A card sent once that already has a decent mnemonic and isn't failing keeps
@@ -250,6 +250,11 @@ back empty at the end.
 ## Output
 
 Just do it and reply in one or two lines: how many cards added/changed, «синхронизируй».
+For a fixed card don't describe what you changed (new mnemonic, example, IPA, nikud…) —
+just «Обновил, синхронизируй». Mention a change only when it's really important for the
+user to know: the card's meaning or front changed, a card was deleted/merged, or the
+user's own claim was wrong. When the user asked a question, answer it (one line) — that's
+not a change report.
 No translations, grammar notes, word lists or mnemonics in the chat — chat text is not
 remembered, everything useful goes into the cards. Ask only when an item is
 truly ambiguous (which card?), in one short line.
