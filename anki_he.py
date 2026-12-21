@@ -113,6 +113,23 @@ def dups():
                 print(line(n))
 
 
+HINT_MAX, EX_MAX = 70, 140  # visible chars: longer cards overflow the e-reader screen
+
+
+def too_long(fields):
+    """Warnings for an Example that won't fit: the 💡 line or the whole field too long."""
+    ex = fields.get("Example") or ""
+    out = []
+    for m in re.finditer(r'color:#b58a6a">(.*?)</span>', ex):
+        n = len(re.sub(r"<[^>]+>", "", m.group(1)))
+        if n > HINT_MAX:
+            out.append(f"hint {n} chars > {HINT_MAX}")
+    n = len(re.sub(r"<[^>]+>", "", ex))
+    if n > EX_MAX:
+        out.append(f"Example {n} chars > {EX_MAX}")
+    return out
+
+
 def apply(file):
     spec = json.loads(Path(file).read_text())
     col = open_col()
@@ -145,6 +162,9 @@ def apply(file):
                 errors.append(("add", fields.get("Hebrew"), str(e)))
         for e in errors:
             print("ERROR", json.dumps(e, ensure_ascii=False))
+        for i, fields in [*spec.get("update", {}).items(), *((f.get("Hebrew"), f) for f in spec.get("add", []))]:
+            for w in too_long(fields):
+                print(f"TOO LONG {i}: {w} — shorten before push")
         print(
             f"updated {len(spec.get('update', {}))}, deleted {len(spec.get('delete', []))}, "
             f"added {len(spec.get('add', [])) - sum(e[0] == 'add' for e in errors)}, errors {len(errors)}"

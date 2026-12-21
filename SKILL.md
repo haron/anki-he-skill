@@ -149,8 +149,13 @@ Every Hebrew card should meet this; apply it whenever you touch a card.
    like «שער - ות», «הייתה - תהיה», a phrase duplicating a word card — get tag `fragment` and
    are suspended. Gender pairs «אַתָּה יָכוֹל… / אַתְּ יְכוֹלָה…» → masculine on the card, feminine in
    the hint.
-9. **Short.** Cards must fit a phone screen in a large font; no extra fields, one example,
-   one hint line, one verb-link line at most.
+9. **Short — strictly.** Cards must fit a 7" e-reader in a large font WITHOUT scrolling; the
+   user hates long cards more than missing info. Example sentence ≤ ~6 words; 💡 line ≤ ~60
+   characters, ONE idea (the keyword scene OR the anchor word — not both, no «; ещё …; в
+   разговоре …» chains); verb-link line only on verbal nouns, never on the verb itself (no
+   bare root/binyan line). Second meanings / register asides only if they replace something,
+   never appended. `apply` prints `TOO LONG` (hint > 70 or Example > 140 visible chars) —
+   shorten and re-apply before push; never ignore it.
 
 `$A tool hard_cards` lists hard notes that still miss parts of this standard —
 work through it top-down in batches.
