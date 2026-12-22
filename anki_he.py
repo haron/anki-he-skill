@@ -113,7 +113,12 @@ def dups():
                 print(line(n))
 
 
-HINT_MAX, EX_MAX = 70, 140  # visible chars: longer cards overflow the e-reader screen
+HINT_MAX, EX_MAX = 70, 130  # visible chars (nikud not counted): longer cards overflow the e-reader screen
+
+
+def visible(s):
+    """Text as it takes room on screen: no tags, no nikud/cantillation marks."""
+    return re.sub(r"[\u0591-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7]", "", re.sub(r"<[^>]+>", "", s))
 
 
 def too_long(fields):
@@ -121,10 +126,10 @@ def too_long(fields):
     ex = fields.get("Example") or ""
     out = []
     for m in re.finditer(r'color:#b58a6a">(.*?)</span>', ex):
-        n = len(re.sub(r"<[^>]+>", "", m.group(1)))
+        n = len(visible(m.group(1)))
         if n > HINT_MAX:
             out.append(f"hint {n} chars > {HINT_MAX}")
-    n = len(re.sub(r"<[^>]+>", "", ex))
+    n = len(visible(ex))
     if n > EX_MAX:
         out.append(f"Example {n} chars > {EX_MAX}")
     return out
