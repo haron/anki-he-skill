@@ -1,4 +1,4 @@
-/*fit:v6*/
+/*fit:v7*/
 .fit { max-width: 100%; min-width: 0; overflow-wrap: anywhere; word-wrap: break-word; }  /* min-width: a flex parent must not stretch it to the longest word */
 .fit img, .fit video { max-width: 100%; height: auto; }
 .fit table { max-width: 100%; }
@@ -9,6 +9,10 @@
    exactly the screen, and any extra padding there reads as overflow and shrinks the card. */
 .fit hr { margin: 0.3em 0; }
 .fit > div, .fit > small { margin-top: 0.15em !important; }
+/* AnkiDroid with "center vertically" on (AnkiDroid-only class on body, a -webkit-box): keep the
+   full-screen box (fit() measures against it) but put the card at the top — no empty band
+   above it. AnkiMobile/desktop don't centre, so they are unaffected. */
+body.vertically_centered { -webkit-box-pack: start !important; justify-content: flex-start !important; }
 /* AnkiDroid: everything pure black, no grey/colour (readable on e-ink) */
 .android:not(.nightMode):not(.night_mode) .fit,
 .android:not(.nightMode):not(.night_mode) .fit * { color: #000 !important; opacity: 1 !important; }
