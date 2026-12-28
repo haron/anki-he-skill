@@ -69,6 +69,15 @@ Replace an existing 💡 only when it isn't working: the card has lapses or rece
 the user says so. A card sent once that already has a decent mnemonic and isn't failing keeps
 it. When you do replace, don't append; re-check the Russian front for ambiguity.
 
+**A failing RU→HE card is usually a front problem first.** Before writing a new 💡, search
+the collection for other cards sharing the front's key words («шанс»: סִיכּוּי / אֶפְשָׁרוּת /
+הִזְדַּמְּנוּת; «чтобы»: כְּדֵי / עַל מְנָת; «из-за»: בִּגְלַל / מִפְּנֵי; «снаружи»: בַּחוּץ / מִחוּץ לְ).
+The front must summon THIS word only: add register («книжн.») or the nuance («удобный
+случай (подвернулся)», «вне, за пределами (чего-л.)»). A front change is worth reporting.
+
+The example must not just repeat the headword or phrase («מוֹעֲדִים לְשִׂמְחָה!» as the
+example of מוֹעֲדִים לְשִׂמְחָה): give a real line around it.
+
 **Voice input.** The user may dictate (speech-to-text). Expect:
 - Hebrew words written in Russian letters, often distorted («мугзам», «битуй», «зманим»,
   «лехашкот») → `$A sound` them, take the top hit if its score is ≥ 0.85 or clearly above
@@ -112,6 +121,8 @@ Every Hebrew card should meet this; apply it whenever you touch a card.
       a neighbour (ле-га-ЛОТ → проГЛОТил; ле-да-ВЕ-ах → даВЕча). Brainstorm ≥ 6 candidates
       (colloquial, slang, old words, brand names, English the user knows); keep the one whose
       sound is closest on the stress. Vowel or one consonant off is OK, two is not.
+      Loans and English that Russian speakers know work well (NUT, HAT, gum, хуцпа,
+      шаверма).
    b) INTERACTION — keyword and meaning must act on each other in ONE scene, not sit side by
       side: «ГЛОТнул суп и ОБНАРУЖИЛ муху» (the gulp IS the discovery), not «ГЛОТ… обнаружить».
       Research: interactive imagery is what drives the effect; imageability of the scene
@@ -165,6 +176,25 @@ Check the preset's `newGatherPriority` before repositioning.
 
 **Parking.** To take cards out of rotation (leeches nobody needs, low-value backlog), suspend
 them and tag `parked::<reason>-<yyyy-mm>` so it stays clear later why they are gone.
+Read the whole new queue, don't filter by tag alone. Park: inflected forms as separate
+cards (יוּכַל, אֶסַּע, צְדָדִים, אוֹתְךָ), numbers, near-duplicates, narrow religious /
+historical / military terms, obscure objects, bookish synonyms of a known word (אֶמֶשׁ,
+שִׁיבָה), transparent internationalisms (פִילוֹסוֹפְיָה). Leeches: park only the rare ones;
+an everyday word that keeps failing gets a new front/💡 instead. KEEP words from the user's
+lessons (`lesson*` tags — the teacher chose them) and real-life SMS/sign vocabulary.
+
+**Reworking the worst cards in a batch.** Rank RU→HE cards (ord 0) by «Again» in the last
+90 days, skip ones reworked recently (their lapses are old), fix the front first, then the
+💡; tag the batch `reworked-<yyyy-mm>` so its effect can be measured later.
+
+**Progress review** (when asked how study is going). Look at: notes added vs new cards
+actually started per month (a growing new queue is the usual bottleneck); «Again» rate per
+direction (ord 0 vs 1); retention of young (< 21 d) vs mature reviews per month; overdue
+count. Before blaming FSRS, compare current vs freshly optimised params with
+`evaluate_params_legacy` (log loss, RMSE) — keep the current ones if they score better.
+Two sessions a day = a filtered deck (errors + due + a few new) for one session and the
+home deck for the other; new cards pulled into a filtered deck don't count toward the
+deck's daily limit, and a filtered deck must be rebuilt on the device each time.
 
 `$A tool hard_cards` lists hard notes that still miss parts of this standard —
 work through it top-down in batches.
