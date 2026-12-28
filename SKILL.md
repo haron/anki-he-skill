@@ -157,6 +157,15 @@ Every Hebrew card should meet this; apply it whenever you touch a card.
    never appended. `apply` prints `TOO LONG` (hint > 70 or Example > 130 visible chars, nikud not counted) —
    shorten and re-apply before push; never ignore it.
 
+**New-card order.** If the deck's preset gathers new cards by HIGHEST position (newest first —
+fresh lesson words are learned while the context is alive), a note added now is already at
+the top. To put existing new cards on top, reposition them ABOVE the current max position
+(`reposition_new_cards(cids, starting_from=max_due+1, …)`), never to 0 — that sends them last.
+Check the preset's `newGatherPriority` before repositioning.
+
+**Parking.** To take cards out of rotation (leeches nobody needs, low-value backlog), suspend
+them and tag `parked::<reason>-<yyyy-mm>` so it stays clear later why they are gone.
+
 `$A tool hard_cards` lists hard notes that still miss parts of this standard —
 work through it top-down in batches.
 
