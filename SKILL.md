@@ -43,7 +43,22 @@ dump/search/sync scripts.
   notes missing parts of the card standard), `patch_cards PATCH OUT` (compact
   {id: {he, ipa, gloss, ex, tr, hint}} → apply file, keeps the Example layout),
   `check_cards [NID…]` (render cards in headless Chromium, overflow/black-text check),
-  `find_dups`, `ipa_normalize`.
+  `find_dups`, `ipa_normalize`, `pealim` (below).
+- `$A tool pealim …` — pealim.com lookups (needs `www.pealim.com` in the network allowlist;
+  exit 2 = unreachable → carry on without it). Pages are cached in DATA/work/pealim/; one
+  request at a time with a pause — look words up as you need them, never crawl the site.
+  - `pealim WORD…` — lemma with full nikud, stress (caps), root, binyan/pattern, meaning;
+    inflected forms work (חלוקים → חָלוּק, תהיה → לִהְיוֹת). Use it to lemmatize every word
+    from real-life text (SMS, signs) before `find`, and for nikud/stress of every new word.
+  - `pealim --check NID…|new` — DIFF = nikud or stress differs from pealim; FORM = the note
+    is an inflected form (participle, imperative) of a pealim lemma; NONE = no entry. A DIFF
+    is a hint: ktiv haser vs male and holam haser/male already compare equal, but qamats
+    katan, colloquial stress (ˈxaver) and loanwords can legitimately differ. Run it on the
+    notes of every batch (`--check new` after apply).
+  - `pealim --root WORD…` — all words of the root, ✓ = already in the collection: for
+    mnemonics (שׁוֹבָר ← לִשְׁבֹּר), for verbal-noun links, and to pick the next useful
+    family members. Don't add the whole family — only everyday words.
+  - `pealim --links` — verbal-noun verb links: verb spelled as on pealim, same root.
 - `$A fit` — re-wrap card templates with the auto-fit script (after template changes).
 
 Workflow: `$A check && $A pull` → read the source → `$A find <every candidate, both Hebrew
@@ -228,7 +243,8 @@ Verbal nouns (שֵׁם פְּעוּלָה: קְטִילָה / קִטּוּל / �
 appended to "Example" linking them to their verb:
 `<span dir=ltr style="color:#6a8fb5">← לְהַרְשׁוֹת lehaʁˈʃot «разрешать» · хифиль</span>`
 (verb with nikud, its IPA — same as on the verb's own note — gloss, binyan)
-(binyan in Russian: пааль, пиэль, хифиль, нифаль, хитпаэль). If the verb has no note yet,
+(binyan in Russian: пааль, пиэль, хифиль, нифаль, хитпаэль; take verb, root and binyan from
+`$A tool pealim --root NOUN` rather than from memory). If the verb has no note yet,
 add it too (with example). Verbal nouns are learned through their verbs.
 
 Leave any other fields of the note type (e.g. "Notes", "Root+Binyan") EMPTY — long extra
