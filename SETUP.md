@@ -129,7 +129,8 @@ sync.ankiweb.net
 ```
 
 Plus `github.com` and PyPI (`pypi.org`, `files.pythonhosted.org`), which are normally in the
-default "package managers" list.
+default "package managers" list. Optional: `www.pealim.com` for `anki-he tool pealim` (nikud,
+stress, roots); without it the skill works as before.
 
 ## 4. Claude Code (claude.ai/code)
 
