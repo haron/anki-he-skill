@@ -54,7 +54,12 @@ dump/search/sync scripts.
     is an inflected form (participle, imperative) of a pealim lemma; NONE = no entry. A DIFF
     is a hint: ktiv haser vs male and holam haser/male already compare equal, but qamats
     katan, colloquial stress (ˈxaver) and loanwords can legitimately differ. Run it on the
-    notes of every batch (`--check new` after apply).
+    notes of every batch (`--check new` after apply). The first full run found ~40 notes
+    with ˈ one syllable off — segolates and -ֶת endings (ˈxodeʃ, ˈohel, ˈktovet, maˈkolet,
+    kaˈt͡sefet), furtive patach (ˈʁuax, ˈzʁoa), milel adverbs (ˈpnima, ˈmala). ˈ goes
+    BEFORE the stressed syllable; trust pealim's stress unless the colloquial one is
+    universal (ˈdoda). Legit nikud variants it flags: nif'al guttural infinitives
+    (לְהִפָּתַח / לְהִפָּתֵחַ), לַחְשֹׂף / לַחֲשׂוֹף, a different word with the same letters.
   - `pealim --root WORD…` — all words of the root, ✓ = already in the collection: for
     mnemonics (שׁוֹבָר ← לִשְׁבֹּר), for verbal-noun links, and to pick the next useful
     family members. Don't add the whole family — only everyday words.
