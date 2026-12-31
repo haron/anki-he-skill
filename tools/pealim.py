@@ -271,6 +271,16 @@ def roots(words: list[str]) -> int:
     return 0
 
 
+def same_root(a: str, b: str) -> bool:
+    """Roots equal up to the weak last radical (pealim files הַרְצָאָה under ר-צ-א, לְהַרְצוֹת under ר-צ-ה)."""
+
+    def norm(r: str) -> str:
+        r = re.sub(r"[^\u05d0-\u05ea]", "", r)
+        return r[:-1] + "ה" if r[-1:] in "אהי" else r
+
+    return norm(a) == norm(b)
+
+
 VERB_LINK = re.compile(r'color:#6a8fb5">←\s*([\u05d0-\u05ea\u0591-\u05c7־]+)')
 
 
@@ -293,7 +303,7 @@ def links() -> int:
         issues = []
         if not v or signature(v["lemma"]) != signature(verb):
             issues.append(f"verb not on pealim as written (closest: {v['lemma'] + ' ' + v['meaning'] if v else '-'})")
-        elif nr and signature(nr["lemma"]) == signature(noun) and nr["root"] != v["root"]:
+        elif nr and signature(nr["lemma"]) == signature(noun) and not same_root(nr["root"], v["root"]):
             issues.append(f"roots differ: noun {nr['root']}, verb {v['root']}")
         if issues:
             bad += 1
