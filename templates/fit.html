@@ -1,8 +1,11 @@
-<!--fit:v8--><script>
+<!--fit:v9--><script>
 /* 1) Enlarge every Hebrew run. 2) Zoom the card to the largest size that still fits the
    screen: grow short cards (up to MAX); for long ones shrink the secondary blocks
    (class "ex": example, hint) first, down to EX_MIN, so the main lines stay readable;
-   only then shrink the whole card (down to 0.4). */
+   only then shrink the whole card (down to 0.4).
+   3) Front side: a hidden copy of the back (.fit-ghost, added by fit_templates.py) is fitted
+   instead and its zoom is applied to the front, so the question has exactly the size it
+   will have on the back instead of growing to fill the empty screen. */
 (function () {
   var HE = /[֐-׿יִ-ﭏ]+(?:[\s"'.,:;!?()־׳״–—-]*[֐-׿יִ-ﭏ]+)*/g;
   function bigHebrew(root) {
@@ -29,7 +32,7 @@
   function over() {
     // Page taller/wider than the screen, or a word wider than the card itself (AnkiDroid
     // clips horizontal overflow, so the page width alone never shows it).
-    var de = document.documentElement, el = document.querySelector('.fit');
+    var de = document.documentElement, el = cur;
     return de.scrollHeight > window.innerHeight + 1 || de.scrollWidth > de.clientWidth + 1 ||
       (el && el.scrollWidth > el.clientWidth + 1);
   }
@@ -51,9 +54,24 @@
     set(lo);
     return lo;
   }
+  // On the back the ghost arrives inside the FrontSide copy: drop it there.
+  var gs = document.querySelectorAll('.fit-ghost');
+  for (var g = 0; g < gs.length; g++) if (gs[g].parentNode.closest('.fit')) gs[g].remove();
   function fit() {
-    var el = document.querySelector('.fit');
-    if (!el) return;
+    var real = document.querySelector('.fit:not(.fit-ghost)');
+    if (!real) return;
+    var ghost = document.querySelector('.fit-ghost');
+    if (!ghost) { fitOne(real); return; }
+    real.style.display = 'none'; ghost.style.display = '';
+    fitOne(ghost);
+    real.style.zoom = ghost.style.zoom; real.style.fontSize = ghost.style.fontSize;
+    real.style.overflowWrap = ghost.style.overflowWrap; real.style.wordBreak = 'normal';
+    ghost.style.display = 'none'; real.style.display = '';
+    if (over()) fitOne(real);  // safety net: the front alone must fit too
+  }
+  var cur = null;  // the .fit being fitted (over() measures it)
+  function fitOne(el) {
+    cur = el;
     var ex = el.querySelectorAll('.ex');
     // CSS zoom where it works (AnkiDroid, desktop); otherwise (some iOS WebViews ignore
     // zoom) scale font-size instead, which works for em/%-sized templates.
@@ -80,11 +98,11 @@
     search(card, 0.4, 1);
     if (over()) wrap(el, 'anywhere');  // a word longer than the screen even at 0.4: break it
   }
-  var root = document.querySelector('.fit');
-  if (root) bigHebrew(root);
+  var roots = document.querySelectorAll('.fit');
+  for (var r = 0; r < roots.length; r++) bigHebrew(roots[r]);
   fit(); setTimeout(fit, 60); setTimeout(fit, 400);
   window.addEventListener('resize', fit);
-  var imgs = document.querySelectorAll('.fit img');
+  var imgs = document.querySelectorAll('.fit:not(.fit-ghost) img');
   for (var i = 0; i < imgs.length; i++) imgs[i].addEventListener('load', fit);
 })();
 </script>
